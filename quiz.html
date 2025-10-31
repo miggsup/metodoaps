@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz - Avaliação Masculina</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0B111B;
+    font-family: 'Inter', sans-serif;
+    color: #E0E6ED;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .quiz-container {
+    background: #121A2C;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 100%;
+    padding: 30px 20px 40px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .quiz-container.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: #1c293f;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: #E53935;
+    width: 0%;
+    transition: width 0.5s ease-in-out;
+  }
+
+  .question-number {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #9FA7B1;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .options li {
+    background: #0B111B;
+    margin-bottom: 10px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    user-select: none;
+  }
+  .options li:hover {
+    background: #1A2336;
+    transform: translateY(-2px);
+  }
+  .options li.selected {
+    background: #E53935;
+    color: white;
+  }
+
+  button {
+    margin-top: 20px;
+    width: 100%;
+    background: #E53935;
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 14px 0;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  button:disabled {
+    background: #1c293f;
+    cursor: not-allowed;
+  }
+  button:hover:not(:disabled) {
+    background: #c62828;
+    transform: translateY(-2px);
+  }
+
+  #final-input {
+    display: none;
+    text-align: center;
+  }
+  #final-input input {
+    background: #0B111B;
+    border: 1px solid #2A3549;
+    color: white;
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    text-align: center;
+    transition: border-color 0.3s ease;
+  }
+  #final-input input:focus {
+    border-color: #E53935;
+    outline: none;
+  }
+  .important-note {
+    background: #1A2336;
+    padding: 10px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    color: #ccc;
+    margin-top: 10px;
+  }
+  .important-note span {
+    color: #E53935;
+    font-weight: bold;
+  }
+
+  .error-message {
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    display: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 480px) {
+    .quiz-container { padding: 24px 16px 32px; }
+    .question-text { font-size: 1rem; }
+    .options li { font-size: 0.9rem; padding: 12px; }
+    button { padding: 12px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="quiz-container active" id="quiz"></div>
+
+<div id="final-input" class="quiz-container">
+  <div class="progress-bar">
+    <div class="progress-bar-fill" style="width:100%"></div>
+  </div>
+  <p class="question-number">Pergunta 9 de 9</p>
+  <div class="question-text">Quanto tempo, em média, você dura durante o sexo antes de ejacular?</div>
+  <ul class="options">
+    <li>Menos de 30 segundos</li>
+    <li>Entre 30 segundos e 1 minuto</li>
+    <li>De 1 a 2 minutos</li>
+    <li>Mais de 2 minutos</li>
+  </ul>
+  <button id="analyzeBtn" disabled>Ver resultado</button>
+</div>
+
+<script>
+const questions = [
+  { question: "Qual é a sua faixa etária?", options: ["Menos de 18 anos", "Entre 18 e 25 anos", "Entre 26 e 35 anos", "Mais de 35 anos"] },
+  { question: "Há quanto tempo você percebe sintomas de ejaculação precoce?", options: ["Menos de 3 meses", "Entre 3 e 6 meses", "Mais de 6 meses", "Há vários anos"] },
+  { question: "Com que frequência você ejacula antes de 2 minutos durante o ato sexual?", options: ["Quase nunca", "Às vezes", "Frequentemente", "Quase sempre"] },
+  { question: "Você sente ansiedade ou nervosismo antes ou durante o sexo?", options: ["Nunca", "Raramente", "Às vezes", "Com frequência"] },
+  { question: "Com que frequência você se masturba por semana?", options: ["Quase nunca", "1 a 2 vezes", "3 a 5 vezes", "Todos os dias"] },
+  { question: "Você sente dificuldade em controlar o momento da ejaculação?", options: ["Não, tenho controle total", "Às vezes", "Com frequência", "Sempre"] },
+  { question: "Você já procurou ajuda médica ou tentou algum tratamento?", options: ["Não, nunca procurei", "Apenas pesquisei na internet", "Já tentei métodos naturais", "Já consultei um especialista"] },
+  { question: "Como avalia o impacto da ejaculação precoce na sua autoestima ou relacionamentos?", options: ["Nenhum impacto", "Leve", "Moderado", "Forte"] },
+];
+
+let currentQuestion = 0;
+const quizEl = document.getElementById("quiz");
+const finalInput = document.getElementById("final-input");
+const analyzeBtn = document.getElementById("analyzeBtn");
+
+function showQuestion(index) {
+  const q = questions[index];
+  quizEl.classList.remove('active'); 
+  setTimeout(() => {
+    quizEl.innerHTML = `
+      <div class="progress-bar">
+        <div class="progress-bar-fill" style="width: ${(index + 1) / (questions.length + 1) * 100}%"></div>
+      </div>
+      <div class="question-number">Pergunta ${index + 1} de ${questions.length + 1}</div>
+      <div class="question-text">${q.question}</div>
+      <ul class="options">
+        ${q.options.map(opt => `<li onclick="selectOption(this)">${opt}</li>`).join('')}
+      </ul>
+      <button id="nextBtn">Próximo</button>
+    `;
+
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.disabled = true;
+    nextBtn.style.opacity = '0.5';
+
+    document.querySelectorAll(".options li").forEach(li => {
+      li.addEventListener('click', () => {
+        document.querySelectorAll(".options li").forEach(opt => opt.classList.remove("selected"));
+        li.classList.add("selected");
+        nextBtn.disabled = false;
+        nextBtn.style.opacity = '1';
+      });
+    });
+
+    nextBtn.addEventListener('click', nextQuestion);
+    quizEl.classList.add('active');
+  }, 300);
+}
+
+function nextQuestion() {
+  const selected = document.querySelector(".options li.selected");
+  if (!selected) return;
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    showQuestion(currentQuestion);
+  } else {
+    quizEl.classList.remove('active');
+    setTimeout(() => {
+      quizEl.style.display = 'none';
+      finalInput.style.display = 'block';
+      setTimeout(() => finalInput.classList.add('active'), 50);
+
+      // Habilita botão final
+      document.querySelectorAll("#final-input .options li").forEach(li => {
+        li.addEventListener("click", () => {
+          document.querySelectorAll("#final-input .options li").forEach(opt => opt.classList.remove("selected"));
+          li.classList.add("selected");
+          analyzeBtn.disabled = false;
+        });
+      });
+
+      analyzeBtn.addEventListener("click", () => {
+        window.location.href = "analise.html";
+      });
+    }, 400);
+  }
+}
+
+function selectOption(optionElement) {
+  const allOptions = document.querySelectorAll(".options li");
+  allOptions.forEach(opt => opt.classList.remove("selected"));
+  optionElement.classList.add("selected");
+  const nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) {
+    nextBtn.disabled = false;
+    nextBtn.style.opacity = '1';
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  showQuestion(currentQuestion);
+});
+</script>
+</body>
+</html>

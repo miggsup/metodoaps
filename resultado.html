@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seu Resultado Personalizado</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      background-color: #0B111B;
+      color: #E0E6ED;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      margin-top: 40px;
+      padding: 0 16px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      color: #E53935;
+    }
+
+    p.subtitle {
+      color: #9FA7B1;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background-color: #121A2C;
+      padding: 24px 16px;
+      border-radius: 14px;
+      max-width: 480px;
+      margin: 0 auto;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .info-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .info-subtext {
+      color: #9FA7B1;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .highlight {
+      color: #E53935;
+      font-weight: 700;
+    }
+
+    /* Resultados lado a lado */
+    .sizes-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: nowrap;
+    }
+
+    .size-box {
+      background-color: #1B2236;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      width: 120px;
+      line-height: 1.3;
+    }
+
+    .size-box.max {
+      background-color: #E53935;
+      color: #fff;
+    }
+
+    .sizes-container span.arrow {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Barra de progresso */
+    .progress-wrapper {
+      position: relative;
+      height: 30px;
+      margin: 15px auto;
+      background-color: #1F2539;
+      border-radius: 8px;
+      border: 1px solid #2A3145;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+    }
+
+    .progress-texts {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      z-index: 2;
+      padding: 0 8px;
+    }
+
+    /* Detalhes */
+    .details {
+      background-color: #1B2236;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 6px 0;
+      font-size: 0.85rem;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .details b {
+      color: #fff;
+    }
+
+    /* Botão */
+    .btn {
+      background-color: #E53935;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .btn:hover {
+      background-color: #c62828;
+      transform: translateY(-2px);
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #9FA7B1;
+      margin-top: 10px;
+      line-height: 1.3;
+    }
+
+    /* Responsividade */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.5rem; }
+      p.subtitle { font-size: 0.8rem; }
+      .card { padding: 18px 12px; }
+      .info-text { font-size: 1rem; }
+      .size-box { width: 90px; font-size: 0.8rem; }
+      .btn { font-size: 0.85rem; padding: 10px; }
+      .details { font-size: 0.75rem; }
+      .note { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Seu Resultado <span>Personalizado</span></h1>
+    <p class="subtitle">Com base nas suas respostas, avaliamos seu potencial de controle e desempenho</p>
+
+    <div class="card">
+      <p class="info-text">Você pode alcançar até <span class="highlight" id="improvement"></span> de duração</p>
+      <p class="info-subtext">Seu potencial máximo pode ser atingido em apenas 30 dias</p>
+
+      <div class="sizes-container">
+        <div class="size-box">
+          Duração atual<br><span id="current-duration"></span>
+        </div>
+        <span class="arrow">→</span>
+        <div class="size-box max">
+          Seu potencial máximo<br><span id="max-duration"></span>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-texts">
+          <span id="bar-start"></span>
+          <span class="arrow">→</span>
+          <span id="bar-end"></span>
+        </div>
+      </div>
+
+      <div class="details">
+        ✅ <b>97% dos homens</b> conseguem aumentar seu tempo de controle em até <b>30 dias</b> seguindo o protocolo corretamente.
+      </div>
+      <div class="details">
+        ✅ Seu protocolo personalizado exige apenas <b>15 minutos por dia</b> para resultados consistentes.
+      </div>
+      
+      <button class="btn" onclick="window.location.href='Planos.html'">
+        Iniciar Meu Protocolo Personalizado
+      </button>
+
+      <p class="note">Seu protocolo foi criado com base em suas respostas.<br>Comece agora e veja resultados em poucas semanas.</p>
+    </div>
+  </div>
+
+  <script>
+    const respostasQuiz = JSON.parse(localStorage.getItem('quizRespostas')) || {};
+    const tempoAtual = respostasQuiz.tempoAtual || "Menos de 30 segundos";
+
+    let duracaoAtual = "";
+    let duracaoMax = "";
+    let melhoria = "";
+
+    if (tempoAtual === "Menos de 30 segundos") {
+      duracaoAtual = "30s";
+      duracaoMax = "40 minutos";
+      melhoria = "+39 minutos";
+    } else if (tempoAtual === "De 30 segundos a 1 minuto") {
+      duracaoAtual = "1 min";
+      duracaoMax = "45 minutos";
+      melhoria = "+44 minutos";
+    } else if (tempoAtual === "De 1 a 2 minutos") {
+      duracaoAtual = "2 min";
+      duracaoMax = "1 hora";
+      melhoria = "+58 minutos";
+    } else if (tempoAtual === "Mais de 2 minutos") {
+      duracaoAtual = "3 min";
+      duracaoMax = "1h 30min";
+      melhoria = "+1h 27min";
+    } else {
+      duracaoAtual = "—";
+      duracaoMax = "—";
+      melhoria = "—";
+    }
+
+    document.getElementById("improvement").innerText = melhoria;
+    document.getElementById("current-duration").innerText = duracaoAtual;
+    document.getElementById("max-duration").innerText = duracaoMax;
+    document.getElementById("bar-start").innerText = duracaoAtual;
+    document.getElementById("bar-end").innerText = duracaoMax;
+  </script>
+
+</body>
+</html>
